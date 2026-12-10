@@ -16,4 +16,4 @@ Status: öppen
 Regel: T6
 Hittat av: Del 4 (T6 och integrationstestet), testet EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge. Integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted bekräftar dessutom F2 med riktiga klasser: andra försöket gav AlreadyEnded i stället för Completed.
 Allvar: Medel. Om klockan går fel kastar EndTrip ArgumentOutOfRangeException ("Tiden får inte vara negativ") i stället för att returnera InvalidTrip. Ingen betalning görs, men den som anropar får ett undantag den inte väntar sig, och resan går inte att avsluta.
-Status: öppen
+Status: Rättad. TripService returnerar InvalidTrip när sluttiden är före starttiden, innan priset räknas.

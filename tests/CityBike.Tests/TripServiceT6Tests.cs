@@ -6,7 +6,7 @@ namespace CityBike.Tests;
 
 public class TripServiceT6Tests : TripServiceTestBase
 {
-    [Theory(Skip = "Bugg 3: sluttid före start kraschar i stället för InvalidTrip, se docs/fynd.md")]
+    [Theory]
     [InlineData(-1)]
     [InlineData(-600)]
     public void EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge(int secondsAfterStart)

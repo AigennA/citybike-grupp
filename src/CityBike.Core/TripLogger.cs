@@ -4,7 +4,7 @@ namespace CityBike.Core;
 
 public class TripLogger
 {
-    public string LastMessage = "";
+    public string LastMessage { get; private set; } = "";
 
     public string Describe(string? customerName, int seconds)
     {

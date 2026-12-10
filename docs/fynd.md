@@ -10,7 +10,7 @@ Status: öppen
 Regel: T5
 Hittat av: Del 3 (T4 och T5), testerna EndTrip_PaymentFails_DoesNotSaveTripAsEnded och EndTrip_PaymentFails_LeavesTripOpen
 Allvar: Hög. Resultatet blir PaymentFailed, men resan sparas ändå med sluttid och pris. Nästa försök att avsluta resan ger AlreadyEnded, så det går inte att ta betalt igen och CityBike får inga pengar för resan.
-Status: öppen
+Status: Rättad. TripService tar betalt först och sparar resan som avslutad bara om betalningen lyckas.
 
 ## F3: Sluttid före starttiden kraschar i stället för att ge InvalidTrip
 Regel: T6

@@ -47,7 +47,7 @@ public class TripServiceIntegrationTests
         Assert.Equal(1, payments.Calls);
     }
 
-    [Fact(Skip = "Bugg 2: misslyckad betalning sparar resan som avslutad, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted()
     {
         var repository = new InMemoryTripRepository();

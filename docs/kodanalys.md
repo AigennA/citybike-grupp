@@ -86,7 +86,13 @@ Skäl: Det är bara lite snabbare. Inget går fel i dag.
 De tre viktigaste: CS8602, CA2201 och CA1031. De kan ge krasch eller dölja fel på riktigt.
 
 ## Efter
-Antal varningar: 
+Antal varningar: 5 unika (docs/analys-efter.txt). CS8602: 0.
+
+Åtgärdade i TripLogger.cs, en commit per regel: CS0219, CS8602 (och CA1062 med samma ändring), CA1305 i string.Format, CA1031 (och CA1305 i int.Parse) med int.TryParse, CA2201 och CA1051. Det är åtta varningar.
+
+Undertryckt: CA1822, fem varningar. Jag sänkte den till suggestion i .editorconfig. Regeln säger bara att metoden kan vara static. Det är ingen bugg, och en static-metod går inte att byta ut eller skicka in som beroende. PriceCalculator skickas till exempel in i BookingService och TripService, och testerna skapar en instans av klasserna. Att följa regeln skulle bryta testerna utan att göra koden säkrare.
+
+Kvar, planerade: CA1307 (4) och CA1847 (1) i EmailValidator och ReceiptHelper.
 
 ## Kodtäckning
 Före: 

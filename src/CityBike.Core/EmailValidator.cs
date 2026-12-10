@@ -4,12 +4,12 @@ public class EmailValidator
 {
     public bool IsValid(string? email)
     {
-        if (string.IsNullOrWhiteSpace(email) || email.Contains(' '))
+        if (string.IsNullOrWhiteSpace(email) || email.Contains(' ', StringComparison.Ordinal))
         {
             return false;
         }
 
-        int at = email.IndexOf('@');
+        int at = email.IndexOf('@', StringComparison.Ordinal);
         if (at <= 0 || at != email.LastIndexOf('@'))
         {
             return false;
@@ -17,7 +17,7 @@ public class EmailValidator
 
         string domain = email[(at + 1)..];
 
-        return domain.Contains('.')
+        return domain.Contains('.', StringComparison.Ordinal)
             && !domain.StartsWith('.')
             && !domain.EndsWith('.');
     }

@@ -80,7 +80,7 @@ public class ReceiptHelper
         {
             return "";
         }
-        if (email != null && email.Contains("@"))
+        if (email != null && email.Contains('@', StringComparison.Ordinal))
         {
             return "Skickas till " + email + "\n";
         }

@@ -30,7 +30,7 @@ Sannolikhet (S) och konsekvens (K) från 1 till 3. Värde = S × K.
 | T3 | EndTrip_Duration_ChargesExpectedPrice (0, 59, 60, 61, 1080, 5760 och 5761 sekunder), EndTrip_PartOfSecondIntoNewMinute_ChargesNextMinute |
 | T4 | EndTrip_PaymentSucceeds_ReturnsCompleted, EndTrip_PaymentSucceeds_SavesEndTimeAndPrice, EndTrip_PaymentSucceeds_ChargesCustomerExactlyOnce |
 | T5 | EndTrip_PaymentFails_ReturnsPaymentFailed, EndTrip_PaymentFails_DoesNotSaveTripAsEnded, EndTrip_PaymentFails_LeavesTripOpen, integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted |
-| T6 | EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge |
+| T6 | EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge (1 och 600 sekunder före start) |
 
 ## Miljö och data
 Testerna körs lokalt med .NET 10 och `dotnet test tests/CityBike.Tests`. Alla måste vara gröna innan granskning. Testdata skapas i koden: resa 1, cykel 7, kund 42 och starttiden 2026-12-09 10:00 UTC. Vi använder inga namn, personnummer eller e-postadresser, och ingen riktig betaltjänst.

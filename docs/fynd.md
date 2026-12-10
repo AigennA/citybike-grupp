@@ -11,3 +11,9 @@ Regel: T5
 Hittat av: Del 3 (T4 och T5), testerna EndTrip_PaymentFails_DoesNotSaveTripAsEnded och EndTrip_PaymentFails_LeavesTripOpen
 Allvar: Hög. Resultatet blir PaymentFailed, men resan sparas ändå med sluttid och pris. Nästa försök att avsluta resan ger AlreadyEnded, så det går inte att ta betalt igen och CityBike får inga pengar för resan.
 Status: öppen
+
+## F3: Sluttid före starttiden kraschar i stället för att ge InvalidTrip
+Regel: T6
+Hittat av: Del 4 (T6 och integrationstestet), testet EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge. Integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted bekräftar dessutom F2 med riktiga klasser: andra försöket gav AlreadyEnded i stället för Completed.
+Allvar: Medel. Om klockan går fel kastar EndTrip ArgumentOutOfRangeException ("Tiden får inte vara negativ") i stället för att returnera InvalidTrip. Ingen betalning görs, men den som anropar får ett undantag den inte väntar sig, och resan går inte att avsluta.
+Status: öppen

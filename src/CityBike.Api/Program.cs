@@ -39,6 +39,10 @@ app.MapGet("/api/admin/customers", (HttpContext context) =>
 
 app.Run();
 
+[System.Diagnostics.CodeAnalysis.SuppressMessage(
+    "Maintainability",
+    "CA1515:Consider making public types internal",
+    Justification = "Program måste vara public för att integrationstesterna ska kunna använda WebApplicationFactory<Program>.")]
 public partial class Program
 {
     private static readonly string[] TestCustomers = ["Anna Svensson", "Bo Karlsson"];

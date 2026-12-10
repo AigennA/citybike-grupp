@@ -2,7 +2,11 @@ using CityBike.Core;
 
 namespace CityBike.Api;
 
-public class InMemoryBikeRepository : IBikeRepository
+[System.Diagnostics.CodeAnalysis.SuppressMessage(
+    "Performance",
+    "CA1812:Avoid uninstantiated internal classes",
+    Justification = "Klassen skapas av DI-containern via AddSingleton i Program.cs.")]
+internal sealed class InMemoryBikeRepository : IBikeRepository
 {
     private readonly List<Bike> _bikes = new()
     {

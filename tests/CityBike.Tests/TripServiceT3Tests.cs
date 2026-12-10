@@ -29,7 +29,7 @@ public class TripServiceT3Tests : TripServiceTestBase
         Payments.Verify(p => p.Charge(42, (decimal)expectedPrice), Times.Once());
     }
 
-    [Theory(Skip = "Bugg 1: sekundbråk räknas inte som påbörjad minut, se docs/fynd.md")]
+    [Theory]
     [InlineData(500, 12.5)]
     [InlineData(60_001, 15.0)]
     [InlineData(60_500, 15.0)]

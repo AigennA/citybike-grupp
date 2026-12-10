@@ -27,7 +27,7 @@ Sannolikhet (S) och konsekvens (K) från 1 till 3. Värde = S × K.
 |---|---|
 | T1 | EndTrip_UnknownTrip_ReturnsTripNotFoundAndDoesNotCharge |
 | T2 | EndTrip_AlreadyEndedTrip_ReturnsAlreadyEndedAndDoesNotCharge, EndTrip_AlreadyEndedTrip_DoesNotSave |
-| T3 | EndTrip_Duration_ChargesExpectedPrice (0, 59, 60, 61 och 1080 sekunder, samt taket), EndTrip_PartOfSecondIntoNewMinute_ChargesNextMinute |
+| T3 | EndTrip_Duration_ChargesExpectedPrice (0, 59, 60, 61, 1080, 5760 och 5761 sekunder), EndTrip_PartOfSecondIntoNewMinute_ChargesNextMinute |
 | T4 | EndTrip_PaymentSucceeds_ReturnsCompleted, EndTrip_PaymentSucceeds_SavesEndTimeAndPrice, EndTrip_PaymentSucceeds_ChargesCustomerExactlyOnce |
 | T5 | EndTrip_PaymentFails_ReturnsPaymentFailed, EndTrip_PaymentFails_DoesNotSaveTripAsEnded, integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted |
 | T6 | EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge |
@@ -56,4 +56,5 @@ Varje del får en egen gren och en egen pull request. Lektion 6: testplan och te
 - Varje regel T1 till T6 har minst ett test, och varje test har en Assert.
 - Alla tester är gröna eller hoppade, och varje hoppat test pekar på ett fynd i docs/fynd.md.
 - TripService.cs är inte ändrad av testerna.
+- Granskaren har kontrollerat att testerna inte innehåller personuppgifter.
 - Varje gren har slagits ihop via en granskad pull request.

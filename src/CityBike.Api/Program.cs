@@ -34,9 +34,12 @@ app.MapGet("/api/admin/customers", (HttpContext context) =>
         return Results.Unauthorized();
     }
 
-    return Results.Ok(new[] { "Anna Svensson", "Bo Karlsson" });
+    return Results.Ok(Program.TestCustomers);
 });
 
 app.Run();
 
-public partial class Program { }
+public partial class Program
+{
+    private static readonly string[] TestCustomers = ["Anna Svensson", "Bo Karlsson"];
+}

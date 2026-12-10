@@ -14,4 +14,10 @@ public class TripLoggerTests
 
         Assert.Equal("okänd kund cyklade i 30 sekunder", result);
     }
+
+    [Fact]
+    public void Fail_Always_ThrowsInvalidOperationException()
+    {
+        Assert.Throws<InvalidOperationException>(() => _logger.Fail());
+    }
 }

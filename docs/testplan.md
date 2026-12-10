@@ -29,7 +29,7 @@ Sannolikhet (S) och konsekvens (K) från 1 till 3. Värde = S × K.
 | T2 | EndTrip_AlreadyEndedTrip_ReturnsAlreadyEndedAndDoesNotCharge, EndTrip_AlreadyEndedTrip_DoesNotSave |
 | T3 | EndTrip_Duration_ChargesExpectedPrice (0, 59, 60, 61, 1080, 5760 och 5761 sekunder), EndTrip_PartOfSecondIntoNewMinute_ChargesNextMinute |
 | T4 | EndTrip_PaymentSucceeds_ReturnsCompleted, EndTrip_PaymentSucceeds_SavesEndTimeAndPrice, EndTrip_PaymentSucceeds_ChargesCustomerExactlyOnce |
-| T5 | EndTrip_PaymentFails_ReturnsPaymentFailed, EndTrip_PaymentFails_DoesNotSaveTripAsEnded, integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted |
+| T5 | EndTrip_PaymentFails_ReturnsPaymentFailed, EndTrip_PaymentFails_DoesNotSaveTripAsEnded, EndTrip_PaymentFails_LeavesTripOpen, integrationstestet EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted |
 | T6 | EndTrip_EndTimeBeforeStart_ReturnsInvalidTripAndDoesNotCharge |
 
 ## Miljö och data

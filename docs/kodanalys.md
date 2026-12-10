@@ -95,7 +95,12 @@ Undertryckt: CA1822, fem varningar. Jag sänkte den till suggestion i .editorcon
 Kvar, planerade: CA1307 (4) och CA1847 (1) i EmailValidator och ReceiptHelper.
 
 ## Kodtäckning
-Före: 
-Efter: 
+Före: CityBike.Core har 91,2 % line coverage och 94 % branch coverage (47 av 50). Lägst är TripLogger (61,5 %) och PriceCalculator (72,7 %).
+Efter: CityBike.Core har 95,2 % line coverage och 100 % branch coverage (50 av 50). TripLogger har 100 %.
+
+Jag skrev nya tester för TripLogger: Describe tar bort mellanslag och sparar LastMessage, och ParseSeconds ger rätt tal för giltig text och 0 för ogiltig text. Varje test har en Assert som prövar resultatet.
+
+PriceCalculator ligger kvar på 72,7 %. De tre rader som räknas som otäckta är konstanterna UnlockFee, PricePerStartedMinute och MaxPrice. Inget test kan köra dem, och alla regler för priset har redan tester.
 
 ## Reflektion
+Den viktigaste varningen var CS8602, eftersom Describe kraschade med NullReferenceException när namnet saknades. Det är ett riktigt fel som en kund kunde ha råkat ut för. Den minst användbara var CA1822. Den säger att metoderna kan vara static, men vi behöver instanser för att kunna skicka in klasserna som beroenden och testa dem. Täckningen sa mig att ParseSeconds aldrig kördes av något test. Den sa inte om testerna var bra: PriceCalculator har bara 72,7 % fast alla regler är testade, och ett test utan Assert hade också höjt siffran. Jag skulle vilja att analysen körs vid varje bygge och i CI vid varje pull request, så att nya varningar syns innan koden granskas.
